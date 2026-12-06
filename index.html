@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار لغتي الجميلة - الصف الخامس الابتدائي</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #f7f0e3;
+    --card: #fdf8ef;
+    --card-border: #e8d9c0;
+    --text: #2c2416;
+    --muted: #6b5c45;
+    --orange: #e67a3a;
+    --orange-dark: #c45e22;
+    --green: #3a9b6e;
+    --green-bg: #e6f5ec;
+    --red: #c94a3a;
+    --red-bg: #fdecea;
+    --blue: #3b82c4;
+    --yellow: #e6a23c;
+    --shadow: 0 6px 18px rgba(80, 50, 20, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle, #e0d2b8 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .screen {
+    display: none;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+  .screen.active {
+    display: block;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .header p {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .menu-cards {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  @media (min-width: 640px) {
+    .menu-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .menu-card {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 18px;
+    padding: 22px 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .menu-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--orange);
+    box-shadow: 0 10px 24px rgba(230, 122, 58, 0.18);
+  }
+  .menu-card .num {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .menu-card:nth-child(1) .num { background: var(--yellow); }
+  .menu-card:nth-child(2) .num { background: var(--blue); }
+  .menu-card:nth-child(3) .num { background: var(--green); }
+  .menu-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .menu-card p {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .top-bar {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .top-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .lesson-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--orange-dark);
+  }
+  .q-counter, .score-box {
+    font-size: 0.95rem;
+    color: var(--muted);
+    background: #f3e9d6;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .score-box strong {
+    color: var(--green);
+  }
+
+  .progress-track {
+    height: 10px;
+    background: #e8dcc8;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), #f0a060);
+    border-radius: 10px;
+    transition: width 0.35s ease;
+    width: 0%;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 20px;
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .question-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 22px;
+    line-height: 1.7;
+  }
+
+  .options {
+    display: grid;
+    gap: 12px;
+  }
+  .option-btn {
+    background: #fff;
+    border: 2px solid #e0d4bc;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--orange);
+    background: #fff8f0;
+  }
+  .option-btn:disabled {
+    cursor: default;
+  }
+  .option-btn .letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #f0e6d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .option-btn.correct {
+    background: var(--green-bg);
+    border-color: var(--green);
+  }
+  .option-btn.correct .letter {
+    background: var(--green);
+    color: #fff;
+  }
+  .option-btn.wrong {
+    background: var(--red-bg);
+    border-color: var(--red);
+  }
+  .option-btn.wrong .letter {
+    background: var(--red);
+    color: #fff;
+  }
+
+  .feedback {
+    display: none;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+  .feedback.show {
+    display: block;
+  }
+  .feedback.correct-fb {
+    background: var(--green-bg);
+    border: 1px solid #b8e0c8;
+    color: #1e5c3a;
+  }
+  .feedback.wrong-fb {
+    background: var(--red-bg);
+    border: 1px solid #f0c0b8;
+    color: #7a2a22;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .btn {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-orange {
+    background: var(--orange);
+    color: #fff;
+  }
+  .btn-orange:hover {
+    background: var(--orange-dark);
+  }
+  .btn-hint {
+    background: #fff;
+    color: var(--orange-dark);
+    border: 2px solid var(--orange);
+  }
+  .btn-hint:hover {
+    background: #fff5eb;
+  }
+  .btn-hint:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .btn-next {
+    background: var(--green);
+    color: #fff;
+    display: none;
+  }
+  .btn-next.show {
+    display: inline-block;
+  }
+  .btn-next:hover {
+    background: #2e7d58;
+  }
+
+  .hint-box {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: #fff8e8;
+    border: 1px dashed var(--yellow);
+    border-radius: 12px;
+    color: #7a5c20;
+    font-size: 0.95rem;
+  }
+  .hint-box.show {
+    display: block;
+  }
+
+  .results-card {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 22px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .results-card .emoji {
+    font-size: 3.2rem;
+    margin-bottom: 12px;
+  }
+  .results-card h2 {
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+  }
+  .results-score {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--orange);
+    margin: 16px 0;
+  }
+  .results-msg {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .results-details {
+    background: #f3e9d6;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 24px;
+    font-size: 1rem;
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== شاشة البداية ========== -->
+<div id="start-screen" class="screen active">
+  <div class="header">
+    <h1>اختبار لغتي الجميلة</h1>
+    <p>الصف الخامس الابتدائي • الظاهرة الإملائية والنصوص</p>
+  </div>
+
+  <div class="menu-cards">
+    <div class="menu-card" onclick="startQuiz('full')">
+      <div class="num">١</div>
+      <h3>الاختبار الكامل</h3>
+      <p>٤٤ سؤالاً<br>جميع الأقسام</p>
+    </div>
+    <div class="menu-card" onclick="startQuiz('part1')">
+      <div class="num">٢</div>
+      <h3>القسم الأول</h3>
+      <p>١٤ سؤالاً<br>الظاهرة الإملائية والوظيفة النحوية</p>
+    </div>
+    <div class="menu-card" onclick="startQuiz('part2')">
+      <div class="num">٣</div>
+      <h3>القسم الثاني</h3>
+      <p>٣٠ سؤالاً<br>نصوص الفهم القرائي والنص الشعري</p>
+    </div>
+  </div>
+
+  <p class="footer-note">اختر القسم الذي تريد اختباره</p>
+</div>
+
+<!-- ========== شاشة الاختبار ========== -->
+<div id="quiz-screen" class="screen">
+  <div class="top-bar">
+    <div class="top-info">
+      <span class="lesson-name" id="lesson-name">الدرس</span>
+      <span class="q-counter" id="q-counter">السؤال 1 من 44</span>
+      <span class="score-box">النقاط: <strong id="score">0</strong></span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-text" id="question-text"></div>
+    <div class="options" id="options"></div>
+    <div class="hint-box" id="hint-box"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-hint" id="hint-btn" onclick="showHint()">تلميح</button>
+    <button class="btn btn-next" id="next-btn" onclick="nextQuestion()">السؤال التالي</button>
+  </div>
+</div>
+
+<!-- ========== شاشة النتيجة ========== -->
+<div id="result-screen" class="screen">
+  <div class="results-card">
+    <div class="emoji" id="result-emoji">🎉</div>
+    <h2 id="result-title">أحسنت!</h2>
+    <div class="results-score" id="result-score">0 / 44</div>
+    <p class="results-msg" id="result-msg"></p>
+    <div class="results-details" id="result-details"></div>
+    <button class="btn btn-orange" onclick="restart()">إعادة الاختبار</button>
+  </div>
+</div>
+
+<script>
+/* ===================== بنك الأسئلة الكامل (44 سؤالاً) ===================== */
+const allQuestions = [
+  // ========== القسم الأول: الظاهرة الإملائية والوظيفة النحوية (14) ==========
+  {
+    lesson: "أنواع الجموع",
+    q: "ما أنواع الجموع في اللغة العربية؟",
+    options: [
+      "جمع المذكر السالم، وجمع المؤنث السالم، وجمع التكسير",
+      "المثنى، وجمع التكسير، والأسماء الخمسة",
+      "جمع المذكر السالم، والمفرد، والمثنى",
+      "جمع المؤنث السالم، والفعل المضارع، وجمع التكسير"
+    ],
+    correct: 0,
+    explain: "ينقسم الجمع في اللغة العربية إلى ثلاثة أنواع: جمع مذكر سالم (ينتهي بـ ون/ين)، وجمع مؤنث سالم (ينتهي بـ ات)، وجمع تكسير (تتغير صورة مفرده).",
+    hint: "تذكر أن الجموع ثلاثة أنواع رئيسية."
+  },
+  {
+    lesson: "أنواع الجموع",
+    q: "أي الكلمات الآتية تُعد مثالاً على (جمع التكسير)؟",
+    options: [
+      "أقلام / مساجد",
+      "معلمون / مهندسون",
+      "طالبات / مسلمات",
+      "طالبان / قلمان"
+    ],
+    correct: 0,
+    explain: "كلمة (أقلام) و(مساجد) جمع تكسير لأن صورة المفرد (قلم، مسجد) تغيرت عند الجمع.",
+    hint: "ابحث عن الجمع الذي لا ينتهي بواو ونون ولا بألف وتاء."
+  },
+  {
+    lesson: "الهمزة المتوسطة على ألف وواو",
+    q: "متى تُكتب الهمزة المتوسطة على ألف؟",
+    options: [
+      "إذا كانت مفتوحة وما قبلها مفتوح، أو مفتوحة وما قبلها ساكن، أو ساكنة وما قبلها مفتوح",
+      "إذا كانت مضمومة وما قبلها مكسور",
+      "إذا كانت مكسورة وما قبلها ساكن",
+      "إذا كانت مضمومة وما قبلها مضموم"
+    ],
+    correct: 0,
+    explain: "تُكتب الهمزة المتوسطة على ألف إذا كانت الفتحة هي أقوى الحركتين بين حركتها وحركة الحرف الذي قبلها (مثل: سَأَلَ، فَأْس، مَسْأَلة).",
+    hint: "الفتحة يناسبها الألف، وتغلب السكون."
+  },
+  {
+    lesson: "الهمزة المتوسطة على ألف وواو",
+    q: "متى تُكتب الهمزة المتوسطة على واو؟",
+    options: [
+      "إذا كانت مضمومة ولم يسبقها كسر، أو كانت مفتوحة أو ساكنة وما قبلها مضموم",
+      "إذا كانت مفتوحة وما قبلها مفتوح",
+      "إذا كانت مكسورة وما قبلها مضموم",
+      "إذا كانت ساكنة وما قبلها مكسور"
+    ],
+    correct: 0,
+    explain: "تُكتب الهمزة المتوسطة على واو إذا كانت الضمة هي أقوى الحركتين (مثل: مُؤْمن، سُؤال، رُؤُوس).",
+    hint: "الضمة أقوى من الفتحة والسكون، ويناسبها الواو."
+  },
+  {
+    lesson: "علامات رفع المبتدأ والخبر",
+    q: "ما علامة رفع المبتدأ والخبر إذا كانا مفردًا أو جمع تكسير أو جمع مؤنث سالم؟",
+    options: [
+      "الضمة",
+      "الألف",
+      "الواو",
+      "الفتحة"
+    ],
+    correct: 0,
+    explain: "العلامة الأصلية لرفع المبتدأ والخبر هي الضمة في المفرد وجمع التكسير وجمع المؤنث السالم.",
+    hint: "هي العلامة الأصلية للرفع."
+  },
+  {
+    lesson: "علامات رفع المبتدأ والخبر",
+    q: "ما علامة رفع المبتدأ والخبر إذا كانا مثنى؟",
+    options: [
+      "الألف",
+      "الضمة",
+      "الواو",
+      "الياء"
+    ],
+    correct: 0,
+    explain: "يُرفع المثنى بالألف نيابة عن الضمة (مثل: الطالبان مجتهدان).",
+    hint: "انظر إلى الحرف الذي يسبق النون في كلمة (الطالبان)."
+  },
+  {
+    lesson: "علامات رفع المبتدأ والخبر",
+    q: "ما علامة رفع المبتدأ والخبر إذا كانا جمع مذكر سالم؟",
+    options: [
+      "الواو",
+      "الألف",
+      "الضمة",
+      "النون"
+    ],
+    correct: 0,
+    explain: "يُرفع جمع المذكر السالم بالواو نيابة عن الضمة (مثل: المعلمون مخلصون).",
+    hint: "انظر إلى الحرف الذي يسبق النون في كلمة (المعلمون)."
+  },
+  {
+    lesson: "علامات رفع المبتدأ والخبر",
+    q: "ما علامة رفع المبتدأ والخبر إذا كان أحدهما من الأسماء الخمسة (أبو، أخو، حمو، فو، ذو)؟",
+    options: [
+      "الواو",
+      "الألف",
+      "الضمة",
+      "الكسرة"
+    ],
+    correct: 0,
+    explain: "تُرفع الأسماء الخمسة بالواو نيابة عن الضمة (مثل: أبوك كريمٌ).",
+    hint: "علامة رفع الأسماء الخمسة تشبه علامة رفع جمع المذكر السالم."
+  },
+  {
+    lesson: "علامات رفع الفاعل",
+    q: "ما علامة رفع الفاعل إذا كان مفردًا أو جمع تكسير أو جمع مؤنث سالم؟",
+    options: [
+      "الضمة",
+      "الألف",
+      "الواو",
+      "السكون"
+    ],
+    correct: 0,
+    explain: "يُرفع الفاعل بالضمة إذا كان مفردًا أو جمع تكسير أو جمع مؤنث سالم (مثل: نجحَ الطالبُ / حضرتِ الطالباتُ).",
+    hint: "الفاعل مرفوع دائماً، وعلامته الأصلية هي الضمة."
+  },
+  {
+    lesson: "علامات رفع الفاعل",
+    q: "ما علامة رفع الفاعل إذا كان مثنى؟",
+    options: [
+      "الألف",
+      "الواو",
+      "الضمة",
+      "الياء"
+    ],
+    correct: 0,
+    explain: "يُرفع الفاعل بالألف إذا كان مثنى (مثل: فازَ المتسابقان).",
+    hint: "مثل علامة رفع المبتدأ المثنى تماماً."
+  },
+  {
+    lesson: "علامات رفع الفاعل",
+    q: "ما علامة رفع الفاعل إذا كان جمع مذكر سالم؟",
+    options: [
+      "الواو",
+      "الألف",
+      "الضمة",
+      "الياء"
+    ],
+    correct: 0,
+    explain: "يُرفع الفاعل بالواو إذا كان جمع مذكر سالم (مثل: صلّى المسلمون).",
+    hint: "مثل علامة رفع جمع المذكر السالم في المبتدأ والخبر."
+  },
+  {
+    lesson: "علامات رفع الفاعل",
+    q: "ما علامة رفع الفاعل إذا كان من الأسماء الخمسة؟",
+    options: [
+      "الواو",
+      "الضمة",
+      "الألف",
+      "الياء"
+    ],
+    correct: 0,
+    explain: "يُرفع الفاعل بالواو إذا كان من الأسماء الخمسة (مثل: حضرَ أخوك).",
+    hint: "مثل (حضرَ أبوكَ)."
+  },
+  {
+    lesson: "علامات رفع الفاعل",
+    q: "حدد علامة رفع الفاعل في جملة: (شرحَ المعلمون الدرسَ):",
+    options: [
+      "الواو لأنه جمع مذكر سالم",
+      "الضمة لأنه مفرد",
+      "الألف لأنه مثنى",
+      "الواو لأنه من الأسماء الخمسة"
+    ],
+    correct: 0,
+    explain: "(المعلمون) فاعل مرفوع وعلامة رفعه الواو؛ لأنه جمع مذكر سالم.",
+    hint: "كلمة (المعلمون) تدل على أكثر من اثنين وتنتهي بواو ونون."
+  },
+  {
+    lesson: "علامات رفع المبتدأ والخبر",
+    q: "حدد علامة رفع المبتدأ في جملة: (الأشجارُ مثمرةٌ):",
+    options: [
+      "الضمة لأنه جمع تكسير",
+      "الألف لأنه مثنى",
+      "الواو لأنه جمع مذكر سالم",
+      "الضمة لأنه جمع مؤنث سالم"
+    ],
+    correct: 0,
+    explain: "(الأشجارُ) مبتدأ مرفوع وعلامة رفعه الضمة؛ لأنه جمع تكسير (مفرده شجرة).",
+    hint: "ما مفرد كلمة الأشجار؟ وهل تغيرت صورة المفرد؟"
+  },
+
+  // ========== القسم الثاني: النصوص والفهم القرائي (30) ==========
+  // النص الشعري لصالح بن عبد القدوس
+  {
+    lesson: "النص الشعري لصالح بن عبد القدوس",
+    q: "ما معنى كلمة (القرين) في قول الشاعر: إنّ القرينَ إلى المقارِنِ يُنسبُ؟",
+    options: [
+      "الصاحب والمقارِن",
+      "العدو اللدود",
+      "المسافر الغريب",
+      "القاضي العادل"
+    ],
+    correct: 0,
+    explain: "الصاحب الملازم، والناس يحكمون على الشخص بحسب من يرافقه ويخالطه.",
+    hint: "الشخص الذي يقارنك ويرافقك دائماً."
+  },
+  {
+    lesson: "النص الشعري لصالح بن عبد القدوس",
+    q: "بمَ أمر الشاعر في مطلع الأبيات؟",
+    options: [
+      "باختيار القرين وانتخابه تفاخرًا",
+      "بإطالة الخصام",
+      "بترك السفر والتجارة",
+      "بمخالفة الأصدقاء"
+    ],
+    correct: 0,
+    explain: "أمر بانتقاء الصاحب بعناية؛ لأن سمعة الإنسان ترتبط بسمعة رفيقه.",
+    hint: "ركز على أهمية انتقاء الأصدقاء."
+  },
+  {
+    lesson: "النص الشعري لصالح بن عبد القدوس",
+    q: "ما معنى كلمة (يشين) في قوله: إنّ الكذوبَ يشينُ حُرًّا يصحبُ؟",
+    options: [
+      "يعيب ويُلحق به العار",
+      "يزيّن ويجمل",
+      "يقوّي ويساند",
+      "ينصح ويُصلح"
+    ],
+    correct: 0,
+    explain: "يعيبه ويسيء إلى سمعته أمام الناس.",
+    hint: "الكذوب يسيء لصاحبه ولا يزينه."
+  },
+  {
+    lesson: "النص الشعري لصالح بن عبد القدوس",
+    q: "ما الذي نهى عنه الشاعر في البيت الثالث؟",
+    options: [
+      "أن يكون الإنسان ثرثارة في كل نادٍ يخطب",
+      "الصدق في القول",
+      "التواضع مع الناس",
+      "حفظ العهود"
+    ],
+    correct: 0,
+    explain: "نهى عن كثرة الكلام بلا فائدة في المجالس، وأمر بتفكير الإنسان في كلامه قبل أن ينطق.",
+    hint: "نهى عن كثرة الكلام في المجالس."
+  },
+  {
+    lesson: "النص الشعري لصالح بن عبد القدوس",
+    q: "ما معنى (ثرثارة) في النص الشعري؟",
+    options: [
+      "كثير الكلام في غير طائل",
+      "قليل الحيلة",
+      "شديد الصمت",
+      "سريع المشي"
+    ],
+    correct: 0,
+    explain: "الشخص الثرثار كثير الكلام غير المفيد الذي يكثر الحديث في كل مجلس.",
+    hint: "صفة تُطلق على من يتكلم كثيراً بلا فائدة."
+  },
+  {
+    lesson: "النص الشعري لصالح بن عبد القدوس",
+    q: "كيف يطيب المكسب للإنسان كما ورد في الأبيات؟",
+    options: [
+      "برعاية الأمانة واجتناب الخيانة والعدل وعدم الظلم",
+      "بكثرة الجدل",
+      "بمصاحبة اللئيم",
+      "بالاستعجال في الحكم"
+    ],
+    correct: 0,
+    explain: "يطيب المكسب بحفظ الأمانة، والبعد عن الخيانة، والالتزام بالعدل وتجنب الظلم.",
+    hint: "يرتبط المكسب الحلال بالأمانة والعدل."
+  },
+  {
+    lesson: "النص الشعري لصالح بن عبد القدوس",
+    q: "بمَ شبّه الشاعر عدوى مصاحبة اللئيم؟",
+    options: [
+      "بعدوى الصحيح من الأجرب",
+      "بالنار المشتعلة",
+      "بالسيل الجارف",
+      "بالريح العاصفة"
+    ],
+    correct: 0,
+    explain: "شبّه انتقال طباع السيئ إلى صاحبه بانتقال مرض الجرب من المصاب إلى السليم.",
+    hint: "تشبيه بانتقال مرض جلدي يصيب الإبل أو الإنسان."
+  },
+  {
+    lesson: "النص الشعري لصالح بن عبد القدوس",
+    q: "ما معنى (اللئيم) في قول الشاعر: واحذر مصاحبةَ اللئيمِ؟",
+    options: [
+      "الدنيء شحيح النفس سيء الطبع",
+      "الشجاع الكريم",
+      "العالم الحكيم",
+      "الوفيّ الصادق"
+    ],
+    correct: 0,
+    explain: "الشخص الدنيء الخسيس الطبع الذي يُخشى أن ينقل صفاته السيئة لرفيقه.",
+    hint: "عكس الكريم والشهم."
+  },
+  {
+    lesson: "النص الشعري لصالح بن عبد القدوس",
+    q: "بمَ وصف الشاعر دعاء المظلوم في البيت الأخير؟",
+    options: [
+      "بأنه سهم صائب لا يُحجب",
+      "بأنه قليل الأثر",
+      "بأنه يحتاج إلى وسيط",
+      "بأنه يزول سريعًا"
+    ],
+    correct: 0,
+    explain: "وصفه بأنه سريع الإصابة ومستجاب لا يقف أمامه حاجب يمنعه.",
+    hint: "شبّهه بالسهم الذي يصيب هدفه بدقة."
+  },
+  {
+    lesson: "النص الشعري لصالح بن عبد القدوس",
+    q: "ما معنى (لا يُحجب) في آخر بيت من القصيدة؟",
+    options: [
+      "لا يُرد ولا يُمنع من الوصول إلى الله",
+      "لا يُسمع أبدًا",
+      "لا يُكتب",
+      "لا يُتلى"
+    ],
+    correct: 0,
+    explain: "لا يُمنع ولا يُردّ عن الاستجابة.",
+    hint: "الحجاب هو المانع والحاجز."
+  },
+
+  // قصة خشبة المقترض الأمين
+  {
+    lesson: "قصة خشبة المقترض الأمين",
+    q: "كم كان المبلغ الذي سأل الرجل من بني إسرائيل أن يُسلفه إياه؟",
+    options: [
+      "ألف دينار",
+      "خمسمائة دينار",
+      "ثلاثمائة دينار",
+      "ألفا دينار"
+    ],
+    correct: 0,
+    explain: "طلب منه أن يسلفه ألف دينار إلى موعد محدد.",
+    hint: "هو عدد مكون من أربعة أرقام (1000)."
+  },
+  {
+    lesson: "قصة خشبة المقترض الأمين",
+    q: "من الذي جعله المقترض شهيدًا وكفيلًا عندما طلب منه المُقرض شاهدًا أو كفيلًا؟",
+    options: [
+      "الله تعالى",
+      "أحد جيرانه",
+      "قاضي المدينة",
+      "تاجر السوق"
+    ],
+    correct: 0,
+    explain: "اكتفى بالله شاهدًا وكفيلًا، ووافق صاحب المال على ذلك.",
+    hint: "قال: كفى بالله شهيدًا وكفيلًا."
+  },
+  {
+    lesson: "قصة خشبة المقترض الأمين",
+    q: "ما الذي فعله المقترض بعد أن خرج في البحر وقضى حاجته وحان الأجل؟",
+    options: [
+      "التمس مركبًا يركبه ليقدم عليه في الأجل المسمى",
+      "أقام في البحر ولم يعد",
+      "نسِي أمر الدين تمامًا",
+      "باع حاجته ليؤجل الدفع"
+    ],
+    correct: 0,
+    explain: "بحث عن وسيلة نقل بحرية للعودة في الموعد المتفق عليه لسداد الدين.",
+    hint: "بحث عن سفينة يعود بها في الموعد."
+  },
+  {
+    lesson: "قصة خشبة المقترض الأمين",
+    q: "ماذا فعل المقترض عندما لم يجد مركبًا يركبه في الموعد؟",
+    options: [
+      "أخذ خشبة فنقرها وأدخل فيها ألف دينار وصحيفة لصاحبه",
+      "ترك المال عند حارس الميناء",
+      "أرسل رسالة شفهية فقط",
+      "انتظر عامًا آخر"
+    ],
+    correct: 0,
+    explain: "حفر تجويفًا في خشبة ووضع بداخله الألف دينار ورسالة لصاحب الحق.",
+    hint: "استخدم قطعة خشب مجوفة."
+  },
+  {
+    lesson: "قصة خشبة المقترض الأمين",
+    q: "ما معنى (زجّج موضعها) في سياق القصة؟",
+    options: [
+      "سوّاه وأحكم إغلاقه حتى لا يظهر فيه أثر",
+      "أحرقه بالنار",
+      "كسره نصفين",
+      "علّقه بحبل"
+    ],
+    correct: 0,
+    explain: "سوّى مكان الحفر وأغلقه بإحكام ليبدو طبيعيًا.",
+    hint: "أصلح مكان الثقب وسدّه بإتقان."
+  },
+  {
+    lesson: "قصة خشبة المقترض الأمين",
+    q: "بماذا دعا المقترض ربه وهو يرمي الخشبة في البحر؟",
+    options: [
+      "بأن الله يعلم أنه تسلف ألف دينار ورضي بالله كفيلًا وشهيدًا وأنه استودعها إياه",
+      "بأن يرزقه مركبًا جديدًا فقط",
+      "بأن يضيع المال في البحر",
+      "بأن يسامحه المقرض دون سداد"
+    ],
+    correct: 0,
+    explain: "سأل الله أن يؤدي الأمانة نيابةً عنه لأنه عجز عن إيجاد مركب واستودعها الله.",
+    hint: "استودع الأمانة عند الكفيل والشهيد سبحانه."
+  },
+  {
+    lesson: "قصة خشبة المقترض الأمين",
+    q: "ما معنى (حتى ولجت فيه) عند إلقاء الخشبة في البحر؟",
+    options: [
+      "حتى دخلت وغابت في ماء البحر",
+      "حتى طفت على الشاطئ ولم تتحرك",
+      "حتى اصطدمت بالصخور",
+      "حتى انكسرت فورًا"
+    ],
+    correct: 0,
+    explain: "حتى دخلت في ماء البحر وانطلقت فيه.",
+    hint: "الولوج يعني الدخول."
+  },
+  {
+    lesson: "قصة خشبة المقترض الأمين",
+    q: "كيف وصلت الخشبة إلى الرجل الذي أسلفه؟",
+    options: [
+      "خرج ينظر لعل مركبًا جاء بماله فوجد الخشبة وأخذها لأهله حطبًا",
+      "أحضرها غواص من قاع البحر",
+      "أرسلها المقترض بنفسه على دابة",
+      "وجدها في السوق بالصدفة"
+    ],
+    correct: 0,
+    explain: "أخذها صاحب المال حطبًا لبيته، فلما شقها وجد المال والرسالة بداخلها.",
+    hint: "وجدها على الشاطئ فأخذها ليوقد بها النار لأهله."
+  },
+  {
+    lesson: "قصة خشبة المقترض الأمين",
+    q: "ماذا قال المقترض عندما قدم لاحقًا ووجد مركبًا ومعه ألف دينار أخرى؟",
+    options: [
+      "أنه لم يجد مركبًا قبل الذي أتى فيه وأنه سعى في طلب مركب ليأتي بماله",
+      "أنه لن يدفع شيئًا لأنه أرسل المال سابقًا",
+      "أنه يريد استرداد المال الذي كان في الخشبة",
+      "أنه نسي الأجل تمامًا"
+    ],
+    correct: 0,
+    explain: "أقسم أنه اجتهد في البحث عن مركب ولم يجد قبل المركب الذي عاد فيه.",
+    hint: "اعتذر عن التأخير وأوضح سبب عدم قدومه في الموعد."
+  },
+  {
+    lesson: "قصة خشبة المقترض الأمين",
+    q: "بمَ ختم المُقرض حديثه مع المقترض الأمين؟",
+    options: [
+      "بأن الله قد أدى عنه الذي بعث في الخشبة فانصرف بالألف دينار راشدًا",
+      "بأن يطالبه بفائدة إضافية",
+      "بأن يبقيه عنده حتى يتأكد",
+      "بأن يعيد إرسال الخشبة ثانية"
+    ],
+    correct: 0,
+    explain: "أبلغه أن الله أوصل حقه عبر الخشبة، وأمره أن يأخذ ماله وينصرف مطمئنًا.",
+    hint: "أخبره أن أمانته وصلت في الخشبة وطلب منه الانصراف بماله."
+  },
+
+  // قصة الطحان وولده وحمارهما
+  {
+    lesson: "قصة الطحان وولده وحمارهما",
+    q: "متى خرج الطحان وولده بحمارهما متجهين إلى السوق؟",
+    options: [
+      "في صباح أحد الأيام",
+      "في منتصف الليل",
+      "عند غروب الشمس",
+      "في يوم الجمعة فقط"
+    ],
+    correct: 0,
+    explain: "خرجا في الصباح الباكر متجهين للسوق.",
+    hint: "وقت بداية اليوم."
+  },
+  {
+    lesson: "قصة الطحان وولده وحمارهما",
+    q: "ما الهدف الذي خرجا من أجله بحمارهما نحو السوق؟",
+    options: [
+      "لعلّهما يجدان من يشتريه",
+      "للمشاركة في سباق الدواب",
+      "لنقل الحجارة من الجبل",
+      "لزيارة أقاربهما"
+    ],
+    correct: 0,
+    explain: "خرجا لبيع الحمار في السوق.",
+    hint: "الغرض من الذهاب للسوق هو البيع."
+  },
+  {
+    lesson: "قصة الطحان وولده وحمارهما",
+    q: "ماذا قالت مجموعة الفتيات عندما رأتا الطحان وولده يمشيان والحمار معهما؟",
+    options: [
+      "أنهما يمشيان ويتحملان المشقة وتراب الطريق والحمار يمشي خفيفًا لا يركبه أحد",
+      "أن الحمار يسير بسرعة كبيرة",
+      "أن الطحان يبيع الحمار بسعر زهيد",
+      "أن الولد يقود الحمار إلى المزرعة"
+    ],
+    correct: 0,
+    explain: "تعجّبتا من سيرهما على قدميهما وتحمّلهما الغبار بينما الحمار خالٍ من الراكب.",
+    hint: "استغربت الفتيات من عدم ركوب أي منهما للحمار."
+  },
+  {
+    lesson: "قصة الطحان وولده وحمارهما",
+    q: "ماذا فعل الطحان بعد أن أحسّ بالصدق في قول الفتيات؟",
+    options: [
+      "أركب ابنه على الحمار وسار هو إلى جواره",
+      "أعاد الحمار إلى البيت",
+      "ربط الحمار وحمله على كتفيه فورًا",
+      "ترك ابنه في الطريق"
+    ],
+    correct: 0,
+    explain: "وضع ابنه الصغير على ظهر الحمار ومشى هو بجواره.",
+    hint: "اختار إراحة ابنه الصغير أولاً."
+  },
+  {
+    lesson: "قصة الطحان وولده وحمارهما",
+    q: "ما الذي قاله أصدقاء الطحان القدامى عندما رأوا الولد راكبًا والطحان يمشي؟",
+    options: [
+      "أنت تفسد ولدك هكذا؛ أيركب وتمشي أنت؟ دعه يمشي ففي ذلك أكبر النفع له",
+      "أحسنت صنعًا بإراحة الصغير",
+      "اشترِ حمارًا ثانيًا للولد",
+      "أسرع بالوصول قبل الظهر"
+    ],
+    correct: 0,
+    explain: "لاموه على ركوب ابنه ومشيه هو، وطالبوه بأن يترك الصغير يمشي.",
+    hint: "انتقدوا ركوب الابن ومشي الأب الكبير."
+  },
+  {
+    lesson: "قصة الطحان وولده وحمارهما",
+    q: "ماذا فعل الطحان عملًا بنصح أصدقائه؟",
+    options: [
+      "أخذ مكان ابنه على ظهر الحمار وجعل الولد يمشي خلفه",
+      "أركب ابنه أمامه على الحمار",
+      "باع الحمار لأصدقائه",
+      "ترك الحمار في السوق وعاد"
+    ],
+    correct: 0,
+    explain: "نزل الابن ليمشي، وركب الطحان فوق الحمار.",
+    hint: "تبادل الأدوار مع ابنه."
+  },
+  {
+    lesson: "قصة الطحان وولده وحمارهما",
+    q: "ماذا قالت النساء اللاتي قابلن الطحان وهو راكب وابنه يمشي خلفه؟",
+    options: [
+      "أيها الشيخ القاسي، كيف تركب وتترك الصغير يلهث خلفك؟",
+      "ما أجمل هذا الحمار!",
+      "أين يقع سوق المدينة؟",
+      "بارك الله لك في ولدك"
+    ],
+    correct: 0,
+    explain: "اتهمنه بالقسوة لأنه يركب ويترك ابنه الصغير يتعب من المشي خلفه.",
+    hint: "انتقدن ركوب الأب وترك الصغير يتعب."
+  },
+  {
+    lesson: "قصة الطحان وولده وحمارهما",
+    q: "ماذا فعل الطحان بعد سماع كلام النساء؟",
+    options: [
+      "أردف ابنه خلفه على الحمار فركبا معًا",
+      "نزل ومشى مع ابنه مرة أخرى",
+      "حمل الحمار على كتفه",
+      "عاد إلى قريته غاضبًا"
+    ],
+    correct: 0,
+    explain: "قرر أن يركبا الحمار معاً (الأب والابن).",
+    hint: "ركبا معاً على ظهر الحمار."
+  },
+  {
+    lesson: "قصة الطحان وولده وحمارهما",
+    q: "ماذا قال الناس عندما رأوا الطحان وابنه راكبين معاً على الحمار؟",
+    options: [
+      "مسكين هذا الحمار! أيركبه اثنان في وقت واحد؟ أليس في قلبيهما رحمة؟",
+      "هكذا يكون العدل بين الأب وابنه",
+      "الحمار قوي ويتحمل أكثر من ذلك",
+      "ستصلان إلى السوق بسرعة"
+    ],
+    correct: 0,
+    explain: "أشفقوا على الحمار من حمل شخصين في وقت واحد.",
+    hint: "انتقدوا إثقال كاهل الحمار بركوبهما معاً."
+  },
+  {
+    lesson: "قصة الطحان وولده وحمارهما",
+    q: "ما الدرس المستفاد (الحكمة) من قصة الطحان وولده وحمارهما؟",
+    options: [
+      "إرضاء الناس غاية لا تُدرك، وعلى الإنسان أن يتصرف بعقله وحكمته",
+      "يجب سماع كلام كل الناس وتنفيذه فوراً",
+      "عدم الذهاب إلى السوق لبيع الدواب",
+      "المشي أفضل دائماً من الركوب"
+    ],
+    correct: 0,
+    explain: "مهما فعل الإنسان فلن يسلم من كلام الناس، لذا عليه أن يفعل الصواب بعقله.",
+    hint: "الحكمة المشهورة حول محاولة إرضاء جميع الناس."
+  }
+];
+
+/* ===================== منطق الاختبار ===================== */
+let questions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+let totalQuestions = 0;
+
+const letters = ['أ', 'ب', 'ج', 'د'];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(mode) {
+  if (mode === 'full') {
+    questions = shuffle([...allQuestions]);
+  } else if (mode === 'part1') {
+    questions = shuffle(allQuestions.slice(0, 14));
+  } else {
+    questions = shuffle(allQuestions.slice(14));
+  }
+  totalQuestions = questions.length;
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('score').textContent = '0';
+  showScreen('quiz-screen');
+  loadQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function loadQuestion() {
+  answered = false;
+  const q = questions[currentIndex];
+
+  document.getElementById('lesson-name').textContent = q.lesson;
+  document.getElementById('q-counter').textContent = `السؤال ${currentIndex + 1} من ${totalQuestions}`;
+  document.getElementById('progress-fill').style.width = `${((currentIndex) / totalQuestions) * 100}%`;
+
+  document.getElementById('question-text').innerHTML = q.q;
+
+  const indexed = q.options.map((opt, i) => ({ text: opt, original: i }));
+  const shuffled = shuffle(indexed);
+
+  const optionsEl = document.getElementById('options');
+  optionsEl.innerHTML = '';
+  shuffled.forEach((item, displayIndex) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="letter">${letters[displayIndex]}</span><span>${item.text}</span>`;
+    btn.onclick = () => selectAnswer(btn, item.original === q.correct, q);
+    optionsEl.appendChild(btn);
+  });
+
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').innerHTML = '';
+  document.getElementById('hint-box').className = 'hint-box';
+  document.getElementById('hint-box').innerHTML = '';
+  document.getElementById('hint-btn').disabled = false;
+  document.getElementById('next-btn').classList.remove('show');
+}
+
+function selectAnswer(btn, isCorrect, q) {
+  if (answered) return;
+  answered = true;
+
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    score++;
+    document.getElementById('score').textContent = score;
+  } else {
+    btn.classList.add('wrong');
+  }
+
+  // إظهار الإجابة الصحيحة دائماً
+  allBtns.forEach(b => {
+    const content = b.querySelector('span:last-child').textContent;
+    if (content === q.options[q.correct]) {
+      b.classList.add('correct');
+    }
+  });
+
+  const fb = document.getElementById('feedback');
+  if (isCorrect) {
+    fb.className = 'feedback show correct-fb';
+    fb.innerHTML = `<strong>✅ إجابة صحيحة!</strong><br>${q.explain}`;
+  } else {
+    fb.className = 'feedback show wrong-fb';
+    fb.innerHTML = `<strong>❌ إجابة خاطئة</strong><br>${q.explain}`;
+  }
+
+  document.getElementById('hint-btn').disabled = true;
+  document.getElementById('next-btn').classList.add('show');
+  document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / totalQuestions) * 100}%`;
+}
+
+function showHint() {
+  if (answered) return;
+  const q = questions[currentIndex];
+  const box = document.getElementById('hint-box');
+  box.innerHTML = `<strong>💡 تلميح:</strong> ${q.hint}`;
+  box.classList.add('show');
+  document.getElementById('hint-btn').disabled = true;
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= totalQuestions) {
+    showResults();
+  } else {
+    loadQuestion();
+  }
+}
+
+function showResults() {
+  const percent = Math.round((score / totalQuestions) * 100);
+  let emoji, title, msg;
+
+  if (percent >= 90) {
+    emoji = '🏆';
+    title = 'ممتاز جداً!';
+    msg = 'أداء رائع! أنت متفوق في لغتي الجميلة. استمر على هذا المستوى.';
+  } else if (percent >= 75) {
+    emoji = '🌟';
+    title = 'أحسنت!';
+    msg = 'نتيجة جيدة جداً. راجع الأخطاء البسيطة وستصبح أفضل.';
+  } else if (percent >= 50) {
+    emoji = '💪';
+    title = 'جيد، يمكنك التحسن';
+    msg = 'أنت في الطريق الصحيح. ركّز على الدروس التي أخطأت فيها.';
+  } else {
+    emoji = '📚';
+    title = 'حاول مرة أخرى';
+    msg = 'لا بأس، التعلم يحتاج إلى تدريب. أعد الاختبار بعد المراجعة.';
+  }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-score').textContent = `${score} / ${totalQuestions}`;
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('result-details').innerHTML =
+    `نسبة النجاح: <strong>${percent}%</strong><br>
+     الإجابات الصحيحة: <strong>${score}</strong> &nbsp;|&nbsp; الخاطئة: <strong>${totalQuestions - score}</strong>`;
+
+  showScreen('result-screen');
+}
+
+function restart() {
+  showScreen('start-screen');
+}
+</script>
+</body>
+</html>
